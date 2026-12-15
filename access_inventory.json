@@ -1,0 +1,40 @@
+{
+  "access_records": [
+    {
+      "user": "David",
+      "server": "web-01",
+      "role": "admin",
+      "active": true
+    },
+    {
+      "user": "Grace",
+      "server": "db-01",
+      "role": "read",
+      "active": true
+    },
+    {
+      "user": "Ubani",
+      "server": "app-03",
+      "role": "admin",
+      "active": false
+    },
+    {
+      "user": "Ngozi",
+      "server": "web-02",
+      "role": "write",
+      "active": true
+    },
+    {
+      "user": "David",
+      "server": "db-01",
+      "role": "admin",
+      "active": true
+    },
+    {
+      "user": "Joy",
+      "server": "cache-01",
+      "role": "read",
+      "active": false
+    }
+  ]
+}
