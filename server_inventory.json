@@ -1,0 +1,39 @@
+{
+  "servers": [
+    {
+      "name": "web-01",
+      "env": "production",
+      "cpu": 92,
+      "status": "running",
+      "owner": "David"
+    },
+    {
+      "name": "db-01",
+      "env": "production",
+      "cpu": 65,
+      "status": "running",
+      "owner": "Grace"
+    },
+    {
+      "name": "app-03",
+      "env": "development",
+      "cpu": 80,
+      "status": "running",
+      "owner": "Ubani"
+    },
+    {
+      "name": "web-02",
+      "env": "staging",
+      "cpu": 45,
+      "status": "stopped",
+      "owner": "Ngozi"
+    },
+    {
+      "name": "cache-01",
+      "env": "production",
+      "cpu": 35,
+      "status": "running",
+      "owner": "No owner"
+    }
+  ]
+}
