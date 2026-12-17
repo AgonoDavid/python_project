@@ -1,4 +1,4 @@
-# #TASK 1
+
 # import json
 
 # with open('access_inventory.json', 'r') as file:
@@ -78,23 +78,46 @@
 servers_new = [
     {'name': 'web-01', 'status': 'running', 'cpu': 65},
     {'name': 'db-01', 'status': 'stopped', 'cpu': 0},
-    {'name': 'app-03', 'status': 'running', 'cpu': 82},
-    {'name': 'web-02', 'status': 'running', 'cpu': 97},
+    {'name': 'app-03', 'status': 'updating', 'cpu': 82},
+    {'name': 'web-02', 'status': 'paused', 'cpu': 97},
     {'name': 'cache-01', 'status': 'running', 'cpu': 40}
 ]
 
 
 
-for server in servers_new:
-    if server['status'] == 'stopped':
-        continue
-    print(server)
+# for server in servers_new:
+#     if server['status'] == 'stopped':
+#         continue
+#     print(server)
         
 
-    if server['cpu'] >= 95:
-        print(f'CRITICAL: High CPU usage detected = {server['cpu']}')
-        break
+#     if server['cpu'] >= 95:
+#         print(f'CRITICAL: High CPU usage detected = {server['cpu']}')
+#         break
   
+
+#simple server status checker
+
+#REUSABLE FUNCTIONS 
+def status_checker(server_name, server_status):
+    if server_status == 'running':
+        print(f'{server_name} is functional')
+    elif server_status == 'stopped':
+        print(f'{server_name} has been stopped')
+    elif server_status == 'paused':
+        print(f'{server_name} has been paused')
+    elif server_status == 'updating':
+        print(f'{server_name} is currently updating')
+    else:
+        print(f'{server_name} has an unknown status')
+
+
+
+for server in servers_new:
+    status_checker(server['name'], server['status'])
+
+
+
 
 
   
