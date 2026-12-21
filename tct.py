@@ -1,4 +1,3 @@
-
 # import json
 
 # with open('access_inventory.json', 'r') as file:
@@ -10,7 +9,6 @@
 
 # for data in access_records:
 #     print(f'my name is {data['user']}, my server is {data ['server']} and my role is {data ['role']}')
-
 
 
 # #TASK 3
@@ -48,7 +46,7 @@
 
 # #TASK 6
 
-# print(f'Total access records: {len(access_records)}')  
+# print(f'Total access records: {len(access_records)}')
 
 
 # total_active_account = 0
@@ -65,23 +63,47 @@
 #     else:
 #         print('null')
 
-        
-
 
 # print(total_active_account)
 # print(total_inactive_account)
 # print(total_admin_account)
 
 
-
-
-servers_new = [
-    {'name': 'web-01', 'status': 'running', 'cpu': 65},
-    {'name': 'db-01', 'status': 'stopped', 'cpu': 0},
-    {'name': 'app-03', 'status': 'updating', 'cpu': 82},
-    {'name': 'web-02', 'status': 'paused', 'cpu': 97},
-    {'name': 'cache-01', 'status': 'running', 'cpu': 40}
+servers = [
+    {"name": "web-01", "cpu": 65, "status": "running"},
+    {"name": "db-01", "cpu": 90, "status": "running"},
+    {"name": "app-03", "cpu": 45, "status": "stopped"},
+    {"name": "web-02", "cpu": 85, "status": "running"},
+    {"name": "cache-01", "cpu": 30, "status": "running"},
 ]
+
+
+def check_cpu(cpu_usage):
+    if cpu_usage >= 80:
+        return 'High'
+    elif   cpu_usage < 80:
+        return 'Normal'
+
+
+def check_status(server_status):
+    if server_status == "running":
+        return 'Operational'
+    else:
+        return 'Not Operational'
+
+
+
+for servers in servers:
+    stored_cpu_data = check_cpu(servers['cpu'])  
+    stored_status_data = check_status(servers['status'])
+    print(f'{servers['name']}: CPU {stored_cpu_data} | {stored_status_data}') 
+
+
+
+
+
+
+
 
 
 
@@ -89,35 +111,28 @@ servers_new = [
 #     if server['status'] == 'stopped':
 #         continue
 #     print(server)
-        
+
 
 #     if server['cpu'] >= 95:
 #         print(f'CRITICAL: High CPU usage detected = {server['cpu']}')
 #         break
-  
-
-#simple server status checker
-
-#REUSABLE FUNCTIONS 
-def status_checker(server_name, server_status):
-    if server_status == 'running':
-        print(f'{server_name} is functional')
-    elif server_status == 'stopped':
-        print(f'{server_name} has been stopped')
-    elif server_status == 'paused':
-        print(f'{server_name} has been paused')
-    elif server_status == 'updating':
-        print(f'{server_name} is currently updating')
-    else:
-        print(f'{server_name} has an unknown status')
 
 
+# simple server status checker
 
-for server in servers_new:
-    status_checker(server['name'], server['status'])
+# #REUSABLE FUNCTIONS
+# def status_checker(server_name, server_status):
+#     if server_status == 'running':
+#         print(f'{server_name} is functional')
+#     elif server_status == 'stopped':
+#         print(f'{server_name} has been stopped')
+#     elif server_status == 'paused':
+#         print(f'{server_name} has been paused')
+#     elif server_status == 'updating':
+#         print(f'{server_name} is currently updating')
+#     else:
+#         print(f'{server_name} has an unknown status')
 
 
-
-
-
-  
+# for server in servers_new:
+#     status_checker(server['name'], server['status'])
