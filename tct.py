@@ -69,30 +69,62 @@
 # print(total_admin_account)
 
 
-servers = [
-    {"name": "web-01", "status": "running", "owner": "David"},
-    {"name": "db-01", "status": "stopped", "owner": "Grace"},
-    {"name": "app-03", "status": "running"}
+# servers = [
+#     {"name": "web-01", "status": "running", "owner": "David"},
+#     {"name": "db-01", "status": "stopped", "owner": "Grace"},
+#     {"name": "app-03", "status": "running"}
+# ]
+
+
+# def check_server(server_data):
+
+#     if server_data['status'] =='stopped':
+#         print(f'{server_data['name']}: Server is stopped')
+#     else:
+#         try:
+#             server_owner = server_data['owner']
+#         except KeyError:
+#             print(f'{server_data['name']}: owner is missing')
+#         else:
+#             print(f'{server_data['name']}: server owner is {server_owner}')
+
+
+# for server in servers:
+
+#     check_server(server)
+
+
+
+configurations = [
+    {"server": "web-01", "environment": "production", "config": "loaded"},
+    {"server": "db-01", "environment": "testing"},
+    {"server": "app-03", "environment": "production", "config": "missing"},
+    {"server": "cache-01", "environment": "development", "config": "loaded"}
 ]
 
 
-def check_server(server_data):
+def check_configuration(config_data):
 
-    if server_data['status'] =='stopped':
-        print(f'{server_data['name']}: Server is stopped')
+    if config_data['environment'] == 'testing':
+        print(f"{config_data['server']}: Testing environment detected")
+
     else:
         try:
-            server_owner = server_data['owner']
+            config_status = config_data['config']
+
         except KeyError:
-            print(f'{server_data['name']}: owner is missing')
+            print(f"{config_data['server']}: configuration is missing")
+
         else:
-            print(f'{server_data['name']}: server owner is {server_owner}')
+            if config_status == 'loaded':
+                print(f"{config_data['server']}: Configuration loaded successfully")
+            else:
+                print(f"{config_data['server']}: configuration is missing")
 
 
-for server in servers:
+for config in configurations:
 
-    check_server(server)
-
+    check_configuration(config)
 
 # def check_server(server_data):
 
