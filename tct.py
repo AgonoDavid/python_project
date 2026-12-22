@@ -1,3 +1,28 @@
+# import math 
+
+# # print(math.sqrt(144))
+# # print(math.sqrt(81))
+
+# from math import sqrt, ceil
+
+# from utils import calculate_percentage
+
+# result_new = calculate_percentage(30, 50)
+
+# print(result_new)
+
+# result = sqrt(74)
+
+# print(ceil(result))
+
+import requests
+
+response = requests.get("https://www.hargondigital.com")
+
+print("Status code:", response.status_code)
+print("Website content:")
+print(response.text[:1000])
+
 # import json
 
 # with open('access_inventory.json', 'r') as file:
@@ -261,35 +286,40 @@
 
 #     check_user(client_data)
 
-resources = [
-    {"name": "web-server-01", "status": "running", "region": "UK"},
-    {"name": "database-01", "status": "stopped", "region": "US"},
-    {"name": "app-server-01", "status": "running"},
-    {"name": "storage-01", "status": "running", "region": "UK"},
-    {"name": "backup-server-01", "status": "maintenance", "region": "EU"}
-]
+
+#exceptions
+
+# resources = [
+#     {"name": "web-server-01", "status": "running", "region": "UK"},
+#     {"name": "database-01", "status": "stopped", "region": "US"},
+#     {"name": "app-server-01", "status": "running"},
+#     {"name": "storage-01", "status": "running", "region": "UK"},
+#     {"name": "backup-server-01", "status": "maintenance", "region": "EU"}
+# ]
 
 
-def check_resource(resource_data):
-    if resource_data['status'] == 'stopped':
-        print(f"{resource_data['name']}: Resource is stopped")
-    elif resource_data['status'] == 'maintenance':
-        print(f"{resource_data['name']}: Resource is under maintenance")
-    else:
-        try:
-            resource_region = resource_data['region']
-        except KeyError:
-            print(f"{resource_data['name']}: Region information is missing")
-        else:
-            if resource_region == 'UK':
-                print(f"{resource_data['name']} Region is in the UK region")
-            else:
-                print(f"{resource_data['name']}: Resource is in another region")
+# def check_resource(resource_data):
+#     if resource_data['status'] == 'stopped':
+#         print(f"{resource_data['name']}: Resource is stopped")
+#     elif resource_data['status'] == 'maintenance':
+#         print(f"{resource_data['name']}: Resource is under maintenance")
+#     else:
+#         try:
+#             resource_region = resource_data['region']
+#         except KeyError:
+#             print(f"{resource_data['name']}: Region information is missing")
+#         else:
+#             if resource_region == 'UK':
+#                 print(f"{resource_data['name']} Region is in the UK region")
+#             else:
+#                 print(f"{resource_data['name']}: Resource is in another region")
 
-        finally:
-            print(f"{resource_data['name']}: Resource check completed")
+#         finally:
+#             print(f"{resource_data['name']}: Resource check completed")
 
 
-for retrieved_resource_data in resources:
-    check_resource(retrieved_resource_data)
+# for retrieved_resource_data in resources:
+#     check_resource(retrieved_resource_data)
+
+
 
