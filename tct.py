@@ -95,36 +95,36 @@
 
 
 
-configurations = [
-    {"server": "web-01", "environment": "production", "config": "loaded"},
-    {"server": "db-01", "environment": "testing"},
-    {"server": "app-03", "environment": "production", "config": "missing"},
-    {"server": "cache-01", "environment": "development", "config": "loaded"}
-]
+# configurations = [
+#     {"server": "web-01", "environment": "production", "config": "loaded"},
+#     {"server": "db-01", "environment": "testing"},
+#     {"server": "app-03", "environment": "production", "config": "missing"},
+#     {"server": "cache-01", "environment": "development", "config": "loaded"}
+# ]
 
 
-def check_configuration(config_data):
+# def check_configuration(config_data):
 
-    if config_data['environment'] == 'testing':
-        print(f"{config_data['server']}: Testing environment detected")
+#     if config_data['environment'] == 'testing':
+#         print(f"{config_data['server']}: Testing environment detected")
 
-    else:
-        try:
-            config_status = config_data['config']
+#     else:
+#         try:
+#             config_status = config_data['config']
 
-        except KeyError:
-            print(f"{config_data['server']}: configuration is missing")
+#         except KeyError:
+#             print(f"{config_data['server']}: configuration is missing")
 
-        else:
-            if config_status == 'loaded':
-                print(f"{config_data['server']}: Configuration loaded successfully")
-            else:
-                print(f"{config_data['server']}: configuration is missing")
+#         else:
+#             if config_status == 'loaded':
+#                 print(f"{config_data['server']}: Configuration loaded successfully")
+#             else:
+#                 print(f"{config_data['server']}: configuration is missing")
 
 
-for config in configurations:
+# for config in configurations:
 
-    check_configuration(config)
+#     check_configuration(config)
 
 # def check_server(server_data):
 
@@ -229,3 +229,44 @@ for config in configurations:
 
 # for server in servers_new:
 #     status_checker(server['name'], server['status'])
+
+
+
+# users = [
+#     {"name": "David", "role": "admin", "active": True},
+#     {"name": "Grace", "role": "viewer", "active": True},
+#     {"name": "Ubani", "role": "admin", "active": False},
+#     {"name": "Ngozi", "active": True},
+#     {"name": "Joy", "role": "editor", "active": True}
+# ]
+
+# def check_user(user_data):
+
+#     if user_data['active'] == False:
+#         print(f"{user_data['name']}: Account is inactive")
+
+#     else:
+#         try:
+#             user_role = user_data['role']
+#         except KeyError:
+#             print(f"{user_data['name']} User role is missing")
+#         else:
+#             if user_role == 'admin':
+#                 print(f"{user_data['name']}: Admin access granted")
+#             else:
+#                 print(f"{user_data['name']}: Standard access granted")
+
+
+# for client_data in users:
+
+#     check_user(client_data)
+
+resources = [
+    {"name": "web-server-01", "status": "running", "region": "UK"},
+    {"name": "database-01", "status": "stopped", "region": "US"},
+    {"name": "app-server-01", "status": "running"},
+    {"name": "storage-01", "status": "running", "region": "UK"},
+    {"name": "backup-server-01", "status": "maintenance", "region": "EU"}
+]
+
+
