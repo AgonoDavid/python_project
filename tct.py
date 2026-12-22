@@ -70,40 +70,101 @@
 
 
 servers = [
-    {"name": "web-01", "cpu": 65, "status": "running"},
-    {"name": "db-01", "cpu": 90, "status": "running"},
-    {"name": "app-03", "cpu": 45, "status": "stopped"},
-    {"name": "web-02", "cpu": 85, "status": "running"},
-    {"name": "cache-01", "cpu": 30, "status": "running"},
+    {"name": "web-01", "status": "running", "owner": "David"},
+    {"name": "db-01", "status": "stopped", "owner": "Grace"},
+    {"name": "app-03", "status": "running"}
 ]
 
 
-def check_cpu(cpu_usage):
-    if cpu_usage >= 80:
-        return 'High'
-    elif   cpu_usage < 80:
-        return 'Normal'
+def check_server(server_data):
 
-
-def check_status(server_status):
-    if server_status == "running":
-        return 'Operational'
+    if server_data['status'] =='stopped':
+        print(f'{server_data['name']}: Server is stopped')
     else:
-        return 'Not Operational'
+        try:
+            server_owner = server_data['owner']
+        except KeyError:
+            print(f'{server_data['name']}: owner is missing')
+        else:
+            print(f'{server_data['name']}: server owner is {server_owner}')
+
+
+for server in servers:
+
+    check_server(server)
+
+
+# def check_server(server_data):
+
+#     if server_data['status'] == 'stopped':
+#         print('Server is stopped')
+#     elif server_data ['status'] == 'running':
+#         print(f"{server_data['cpu']}")
+
+#     try:
+#         running_cpu = int(server_data['cpu'])
+
+#     except ValueError:
+#         print(f'invalid cpu value {running_cpu}')
+
+#     else:
+#         if running_cpu >= 80:
+#             print('HIGH CPU')
+#         else:
+#             print('NORMAL CPU')
+
+#             print(check_server(server_data))
+      
 
 
 
-for servers in servers:
-    stored_cpu_data = check_cpu(servers['cpu'])  
-    stored_status_data = check_status(servers['status'])
-    print(f'{servers['name']}: CPU {stored_cpu_data} | {stored_status_data}') 
+
+
+
+# def check_cpu(cpu_usage):
+#     if cpu_usage >= 80:
+#         return 'High'
+#     elif   cpu_usage < 80:
+#         return 'Normal'
+
+
+# def check_status(server_status):
+#     if server_status == "running":
+#         return 'Operational'
+#     else:
+#         return 'Not Operational'
+
+
+# high_cpu_servers = []
+
+
+# for servers in servers:
+#     if check_cpu(servers['cpu']) == 'High':
+#         high_cpu_servers.append(servers['name'])        
+#     stored_cpu_data = check_cpu(servers['cpu'])  
+#     stored_status_data = check_status(servers['status'])
+#     print(f'{servers['name']}: CPU {stored_cpu_data} | {stored_status_data}') 
+   
+
+# print(high_cpu_servers)
 
 
 
 
+# try:
+#     cpu_usage = int(input('Enter Server CPU Usage'))
+
+# except ValueError:
+#     print('Invalid input. Please enter a number')
+
+# else: 
+#     if cpu_usage >= 80:
+#         print(f'WARNING: High CPU usage at {cpu_usage}%')
+#     else:
+#         print(f'CPU Usage is normal at {cpu_usage}%')
 
 
-
+#     print('CPU check completed')
 
 
 
