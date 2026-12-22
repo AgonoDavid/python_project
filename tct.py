@@ -270,3 +270,26 @@ resources = [
 ]
 
 
+def check_resource(resource_data):
+    if resource_data['status'] == 'stopped':
+        print(f"{resource_data['name']}: Resource is stopped")
+    elif resource_data['status'] == 'maintenance':
+        print(f"{resource_data['name']}: Resource is under maintenance")
+    else:
+        try:
+            resource_region = resource_data['region']
+        except KeyError:
+            print(f"{resource_data['name']}: Region information is missing")
+        else:
+            if resource_region == 'UK':
+                print(f"{resource_data['name']} Region is in the UK region")
+            else:
+                print(f"{resource_data['name']}: Resource is in another region")
+
+        finally:
+            print(f"{resource_data['name']}: Resource check completed")
+
+
+for retrieved_resource_data in resources:
+    check_resource(retrieved_resource_data)
+
