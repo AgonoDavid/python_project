@@ -2,7 +2,7 @@
 
 #TASK 1
 
-from utils import server_checker, server_user_checker
+# from utils import server_checker, server_user_checker
 
 # servers = [
 #     {"name": "web-01", "status": "running", "cpu": 45, "owner": "David"},
@@ -59,27 +59,12 @@ total_inactive_users = 0
 total_admin = 0
 
 
+#FIRST TASK OF TASK 2
 for user in users:
-    server_user_checker(user)
-
-#     if user['active'] == True:
-#        total_active_users += 1
-
-#     else:
-#         total_inactive_users += 1
-
-#     try:
-#         user['role'] == 'admin'
-#         total_admin += 1
-#     except KeyError:
-#         print(f"{user['name']}: user role not admin")
+    print(f"{user['name']} account status is active: {user['active']} ")
 
 
-# print(f"Total number of active users: {total_active_users}")
-# print(f"Total number of inactive users: {total_inactive_users}")
-# print(f"Total number of users with admin priviledge: {total_admin}")
-
-
+#SECOND TASK OF TASK 2
 
 
 
