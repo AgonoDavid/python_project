@@ -13,8 +13,34 @@ servers = [
     {"name": "db-02", "status": "running", "cpu": 78, "owner": "Ngozi"}
 ]
 
+running_server = 0
+stopped_server = 0
+server_under_maintenance = 0
+
 for server in servers:
-    
+    server_checker(server)
+
+    if 'owner' not in server:
+        print(f"{server['name']}: is missing an owner")
+
+    if server['status'] == 'running':
+        running_server += 1
+    elif server['status'] == 'stopped':
+        stopped_server += 1
+    elif server['status'] =='maintenance':
+        server_under_maintenance += 1
+    else:
+        print('SERVER STATUS MISSING')
+        
+
+
+print(f"Servers with RUNNING status {running_server}")
+print(f"Servers with STOPPED status {stopped_server}")
+print(f"Servers with MAINTENANCE status {server_under_maintenance}")
+
+
+
+
 
 
 
