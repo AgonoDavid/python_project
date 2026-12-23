@@ -2,53 +2,82 @@
 
 #TASK 1
 
-from utils import server_checker
+from utils import server_checker, server_user_checker
 
-servers = [
-    {"name": "web-01", "status": "running", "cpu": 45, "owner": "David"},
-    {"name": "db-01", "status": "stopped", "cpu": 0, "owner": "Grace"},
-    {"name": "app-01", "status": "running", "cpu": 85, "owner": "Ubani"},
-    {"name": "web-02", "status": "running", "cpu": 92},
-    {"name": "cache-01", "status": "maintenance", "cpu": 30, "owner": "Joy"},
-    {"name": "db-02", "status": "running", "cpu": 78, "owner": "Ngozi"}
-]
+# servers = [
+#     {"name": "web-01", "status": "running", "cpu": 45, "owner": "David"},
+#     {"name": "db-01", "status": "stopped", "cpu": 0, "owner": "Grace"},
+#     {"name": "app-01", "status": "running", "cpu": 85, "owner": "Ubani"},
+#     {"name": "web-02", "status": "running", "cpu": 92},
+#     {"name": "cache-01", "status": "maintenance", "cpu": 30, "owner": "Joy"},
+#     {"name": "db-02", "status": "running", "cpu": 78, "owner": "Ngozi"}
+# ]
 
-running_server = 0
-stopped_server = 0
-server_under_maintenance = 0
+# running_server = 0
+# stopped_server = 0
+# server_under_maintenance = 0
 
-for server in servers:
-    server_checker(server)
+# for server in servers:
+#     server_checker(server)
 
-    if 'owner' not in server:
-        print(f"{server['name']}: is missing an owner")
+#     if 'owner' not in server:
+#         print(f"{server['name']}: is missing an owner")
 
-    if server['status'] == 'running':
-        running_server += 1
-    elif server['status'] == 'stopped':
-        stopped_server += 1
-    elif server['status'] =='maintenance':
-        server_under_maintenance += 1
-    else:
-        print('SERVER STATUS MISSING')
+#     if server['status'] == 'running':
+#         running_server += 1
+#     elif server['status'] == 'stopped':
+#         stopped_server += 1
+#     elif server['status'] =='maintenance':
+#         server_under_maintenance += 1
+#     else:
+#         print('SERVER STATUS MISSING')
         
 
 
-print(f"Servers with RUNNING status {running_server}")
-print(f"Servers with STOPPED status {stopped_server}")
-print(f"Servers with MAINTENANCE status {server_under_maintenance}")
-print(f"Servers monitored: {len(servers)}")
+# print(f"Servers with RUNNING status {running_server}")
+# print(f"Servers with STOPPED status {stopped_server}")
+# print(f"Servers with MAINTENANCE status {server_under_maintenance}")
+# print(f"Servers monitored: {len(servers)}")
 
 
 
 
 
+#TASK 2
+
+users = [
+    {"name": "David", "role": "admin", "active": True},
+    {"name": "Grace", "role": "viewer", "active": True},
+    {"name": "Ubani", "role": "admin", "active": False},
+    {"name": "Ngozi", "active": True},
+    {"name": "Joy", "role": "editor", "active": True},
+    {"name": "Peter", "role": "admin", "active": True}
+]
+
+total_active_users = 0
+total_inactive_users = 0
+total_admin = 0
 
 
+for user in users:
+    server_user_checker(user)
+
+#     if user['active'] == True:
+#        total_active_users += 1
+
+#     else:
+#         total_inactive_users += 1
+
+#     try:
+#         user['role'] == 'admin'
+#         total_admin += 1
+#     except KeyError:
+#         print(f"{user['name']}: user role not admin")
 
 
-
-
+# print(f"Total number of active users: {total_active_users}")
+# print(f"Total number of inactive users: {total_inactive_users}")
+# print(f"Total number of users with admin priviledge: {total_admin}")
 
 
 
