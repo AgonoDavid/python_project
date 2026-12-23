@@ -1,3 +1,56 @@
+#intermediate python task
+
+#TASK 1
+
+from utils import server_checker
+
+servers = [
+    {"name": "web-01", "status": "running", "cpu": 45, "owner": "David"},
+    {"name": "db-01", "status": "stopped", "cpu": 0, "owner": "Grace"},
+    {"name": "app-01", "status": "running", "cpu": 85, "owner": "Ubani"},
+    {"name": "web-02", "status": "running", "cpu": 92},
+    {"name": "cache-01", "status": "maintenance", "cpu": 30, "owner": "Joy"},
+    {"name": "db-02", "status": "running", "cpu": 78, "owner": "Ngozi"}
+]
+
+for server in servers:
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # import math 
 
 # # print(math.sqrt(144))
@@ -15,13 +68,13 @@
 
 # print(ceil(result))
 
-import requests
+# import requests
 
-response = requests.get("https://www.hargondigital.com")
+# # response = requests.get("https://www.hargondigital.com")
 
-print("Status code:", response.status_code)
-print("Website content:")
-print(response.text[:1000])
+# # print("Status code:", response.status_code)
+# # print("Website content:")
+# # print(response.text[:1000])
 
 # import json
 
