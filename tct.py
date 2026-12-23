@@ -37,6 +37,7 @@ for server in servers:
 print(f"Servers with RUNNING status {running_server}")
 print(f"Servers with STOPPED status {stopped_server}")
 print(f"Servers with MAINTENANCE status {server_under_maintenance}")
+print(f"Servers monitored: {len(servers)}")
 
 
 
